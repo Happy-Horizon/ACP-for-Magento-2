@@ -235,6 +235,26 @@ Generates a static JSON feed file in `var/acp/feed.json` for improved performanc
 
 ---
 
+## GDPR anonymization (smile/gdpr-dump)
+
+This module ships a [Smile GDPR-Dump](https://github.com/Smile-SA/gdpr-dump) 5.x profile for anonymizing persisted ACP checkout session data (`acp_checkout_session`). The profile clears or randomizes JSON payloads that may contain buyer, address, cart, and payment details while preserving `entity_id`, `checkout_session_id`, `quote_id`, and `order_id` for referential integrity with Magento quotes and orders.
+
+In your Magento project root, extend the core Magento template and this module’s profile (paths relative to `gdpr.yaml`):
+
+```yaml
+extends:
+    - magento2
+    - vendor/run-as-root/module-agentic-commerce-protocol/gdpr.yaml
+```
+
+Validate the composed file with:
+
+```bash
+python3 -c "import yaml; yaml.safe_load(open('gdpr.yaml'))"
+```
+
+---
+
 ## 🧪 Testing
 
 ### Run Unit Tests (31 tests)
