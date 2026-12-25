@@ -1,0 +1,54 @@
+---
+# Smile GDPR-Dump profile for RunAsRoot_AgenticCommerceProtocol.
+# Compose from the Magento project root together with smile/gdpr-dump magento2 template.
+# Primary keys, foreign keys, and checkout_session_id are intentionally left unchanged.
+
+tables:
+    acp_checkout_session:
+        converters:
+            items:
+                converter: setValue
+                parameters:
+                    value: '[{"sku":"anon-sku","quantity":1}]'
+            fulfillment_address:
+                converter: jsonData
+                parameters:
+                    converters:
+                        first_name:
+                            converter: randomizeText
+                        last_name:
+                            converter: randomizeText
+                        address_line1:
+                            converter: randomizeText
+                        address_line2:
+                            converter: randomizeText
+                        city:
+                            converter: randomizeText
+                        state:
+                            converter: randomizeText
+                        postal_code:
+                            converter: randomizeNumber
+                        country:
+                            converter: setValue
+                            parameters:
+                                value: US
+                        phone:
+                            converter: randomizeNumber
+                        email:
+                            converter: randomizeEmail
+            buyer_info:
+                converter: jsonData
+                parameters:
+                    converters:
+                        email:
+                            converter: randomizeEmail
+                        first_name:
+                            converter: randomizeText
+                        last_name:
+                            converter: randomizeText
+            payment_data:
+                converter: jsonData
+                parameters:
+                    converters:
+                        token:
+                            converter: randomizeText
