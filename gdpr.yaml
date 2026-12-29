@@ -5,6 +5,8 @@
 
 tables:
     acp_checkout_session:
+        limit: 500
+        order_by: 'updated_at DESC, entity_id DESC'
         converters:
             items:
                 converter: setValue
